@@ -72,7 +72,7 @@ Each hold's device has:
 
 | Entity | What it does |
 |---|---|
-| **Occupancy** | The held occupancy. Attributes show `motion`, `latched`, `last_detected` and `sources`, plus `door_open` and `latched_since` when a latch is set. |
+| **Occupancy** | The held occupancy. Attributes show `motion`, `latched`, `last_detected`, `sources` and `active_sources` (the sources detecting right now), plus `door_open` and `latched_since` when a latch is set. |
 | **Latch** | On while the door latch is holding the room occupied. Only on holds with a door latch. |
 | **Hold Ends** | When occupancy will clear. Unknown when the room is clear, latched, or the time can't be known yet (motion still on in *When motion clears* mode). |
 | **Hold Time** | The hold time in seconds. Changes apply immediately. |

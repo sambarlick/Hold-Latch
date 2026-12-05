@@ -63,6 +63,7 @@ class HoldLatchBinarySensor(HoldLatchEntity, BinarySensorEntity):
             if engine.last_detected
             else None,
             "sources": sorted(engine.sources),
+            "active_sources": engine.active_sources,
         }
         if engine.door_configured:
             attrs["door_open"] = engine.door_open

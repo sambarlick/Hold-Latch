@@ -125,6 +125,11 @@ class HoldEngine:
         return set(self._sources)
 
     @property
+    def active_sources(self) -> list[str]:
+        """Source sensors that are on right now."""
+        return sorted(self._active)
+
+    @property
     def any_source_on(self) -> bool:
         """True while any source sensor is on."""
         return bool(self._active)
@@ -343,7 +348,7 @@ class HoldEngine:
             "hold_seconds": self.hold_seconds,
             "hold_mode": self._hold_mode,
             "sources": sorted(self._sources),
-            "active_sources": sorted(self._active),
+            "active_sources": self.active_sources,
             "doors": dict(self._door_states),
             "door_open": self.door_open,
             "door_in_latch_position": self._door_in_latch_position,
