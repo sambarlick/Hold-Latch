@@ -326,6 +326,20 @@ async def test_area_discovery(hass: HomeAssistant, freezer):
         [pir.entity_id, extra.entity_id]
     )
 
+    # active_sources lists only the sources detecting right now.
+    attrs = hass.states.get(HOLD).attributes
+    assert attrs["active_sources"] == [pir.entity_id]
+    await _set(hass, extra.entity_id, "on")
+    assert hass.states.get(HOLD).attributes["active_sources"] == sorted(
+        [pir.entity_id, extra.entity_id]
+    )
+    await _set(hass, pir.entity_id, "off")
+    assert hass.states.get(HOLD).attributes["active_sources"] == [extra.entity_id]
+    await _set(hass, extra.entity_id, "off")
+    attrs = hass.states.get(HOLD).attributes
+    assert attrs["active_sources"] == []
+    assert _on(hass)  # still held after every source clears
+
 
 # ---------------------------------------------------------------- multi / migration
 
